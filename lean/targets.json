@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021304-814B-CooperDuReflectedSteinerHEigenvaluePositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite simple tree on $n\\ge 3$ vertices and let $k\\ge 4$ be even. Form $C_1$ from the order-$k$ Steiner distance hypermatrix $M$ of $T$ by applying the reflection through the all-ones line in its last slot. Must $\\lambda>0$ for every real H-eigenpair $(x,\\lambda)$ of $C_1$?",
+          "title": "Cooper–Du’s H-eigenvalue positivity question for reflected Steiner distance hypermatrices",
+          "value": "Proposition 4.5 establishes diagonal positivity for $C_1+C_3$ at order four. The question asks whether the last-slot-reflected tensor $C_1$ has strictly positive first-slot H-eigenvalues at order four and at every higher even order."
+        },
+        "zh": {
+          "statement": "设 $T$ 是有 $n\\ge 3$ 个顶点的有限简单树，$k\\ge 4$ 是偶数。令 $M$ 为 $T$ 的 $k$ 阶 Steiner 距离超矩阵，在其最后一个槽位施加关于全一向量所张成直线的反射，得到 $C_1$。对 $C_1$ 的每个实 H-特征对 $(x,\\lambda)$，是否都有 $\\lambda>0$？",
+          "title": "Cooper–Du 的反射 Steiner 距离超矩阵 H-特征值正性问题",
+          "value": "命题 4.5 证明四阶 $C_1+C_3$ 的对角型正定。本题询问在四阶及每个更高偶数阶，末槽反射后的 $C_1$ 的第一槽 H-特征值是否全都严格为正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Cooper",
+          "Zhibin Du"
+        ],
+        "locator": "arXiv:2505.10501v1, §4, printed and PDF p. 10, the two questions in the last paragraph before References, following Proposition 4.5.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Du posed the quartic positivity question and its extension to even orders. At TrureTuring revision 60e05b8f00446405fcf3d4251896a4c004852ef7, D5.S3.Combinatorics.Graph.Steiner.CooperDuReflectedSteiner.star_negative gives a negative first-slot H-eigenvalue on the same 48-vertex star at every even order at least four. D5.S3.Combinatorics.Graph.Steiner.CooperDuReflectedSteiner.result uses the quartic instance to refute the universal statement.",
+        "revision": "87e65bfa12e75d6b73ee403d801758aeb3dc1678",
+        "sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be"
+      },
+      "state": "preparing",
+      "target_digest": "385b53d6619490d0a62620b56cff61edfafa891fb04e82dbd9f9ce7ff322407e"
+    }
+  }
 }
