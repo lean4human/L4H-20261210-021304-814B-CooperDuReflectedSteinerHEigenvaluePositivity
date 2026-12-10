@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order four is included. Higher even orders begin at six. Lemma 4.4 treats the order-two matrix separately. One- and two-vertex trees lie outside the registered domain.",
+      "clause": "tree-and-order",
+      "conclusion": "Within those bounds the statement demands strict positivity for all real first-slot H-eigenpairs of every such tree.",
+      "definitions": "A SimpleGraph on Fin n is a labelled finite simple graph. IsTree supplies the connected, acyclic graph required for a tree.",
+      "dependencies": "The tree predicate supplies hG.connected for the distance construction. The vertex bound also makes the reflection denominator positive.",
+      "hypotheses": "The three hypotheses require at least three vertices, order at least four, and even order. IsTree is a premise for the chosen graph.",
+      "nonvacuity": "The three-vertex path with order four is an admissible choice of tree and order.",
+      "quantifiers": "The target universally quantifies natural vertex counts and orders, then every labelled tree of that size.",
+      "scope_and_credit": "Cooper and Du work with trees in Section 1 and ask the quartic and even-order questions on page 10. The vertex bound follows the frozen archive reading and agrees with the setting of Theorem 2.4 used in Proposition 4.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated coordinates are allowed, so tuples with equal vertex sets yield the same entry. A constant tuple has a one-vertex witness with zero edges.",
+      "clause": "steiner-entry",
+      "conclusion": "The resulting natural number is the Steiner distance of the set of vertices appearing in the tuple.",
+      "definitions": "SpanningCount represents the eligible edge counts. Edge sets are counted by their finite cardinality and Nat.find chooses the least eligible count.",
+      "dependencies": "The construction uses the finite subgraph edge set and the connected top subgraph. The multilinear sum casts the chosen count to a real coefficient.",
+      "hypotheses": "The surrounding tree premise provides connectivity of the full graph, which is the only connectivity assumption steinerEntry requires of G.",
+      "nonvacuity": "The whole connected graph contains every tuple vertex and supplies a witness for Nat.find, as recorded in exists_spanning_count.",
+      "quantifiers": "For every function from slots Fin k to vertices Fin n, the edge count is minimized over all connected subgraphs containing its image.",
+      "scope_and_credit": "Section 1 on page 1 gives the Steiner distance as the fewest edges in a connected subgraph and obtains the entries by passing from tuples to sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the all-ones vector the expression evaluates to one at every vertex. For a vector of coordinate sum zero every coordinate changes sign.",
+      "clause": "reflection",
+      "conclusion": "A fixes constant vectors and negates the vectors with coordinate sum zero, which gives the stated line reflection.",
+      "definitions": "The matrix J_n sends a vector to the constant vector with value the sum of its coordinates. Subtracting the identity term gives the displayed coordinate action.",
+      "dependencies": "The Lean operation uses a finite sum and real division. Its use in reflectedRow leaves the other slot inputs as written.",
+      "hypotheses": "The target vertex bound implies that the real image of n in the denominator is nonzero.",
+      "nonvacuity": "The admissible vertices of a tree with at least three vertices support a nonzero all-ones vector, so the reflection line is defined.",
+      "quantifiers": "For each real vector on Fin n and each vertex i the formula uses the sum over all vertices and the coordinate at i.",
+      "scope_and_credit": "Page 8, Lemma 4.2, supplies the reflection matrix and its action on the all-ones line and its orthogonal complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order four the form in the source is M with its fourth input reflected, so the contraction is M(e_i, x, x, Ax).",
+      "clause": "last-slot-form",
+      "conclusion": "The contraction has e_i first, then m copies of x, then Ax. This is the manuscript form evaluated at e_i followed by k minus one copies of x.",
+      "definitions": "SteinerForm is the sum over all ordered slot tuples of the Steiner count times the product of the matching coordinates. Fin.snoc supplies the reflected input in the final slot.",
+      "dependencies": "This clause uses steinerForm from the page 1 definition and the reflection from Lemma 4.2. Fin.cons supplies the basis vector at the front.",
+      "hypotheses": "At an admitted order k, the parameter m is k minus two and the input to steinerForm has exactly k slots.",
+      "nonvacuity": "For each chosen vertex the basis vector and the m repeated arguments are defined on the same real coordinate space.",
+      "quantifiers": "The manuscript describes the form on arbitrary real slot inputs. The target uses its contraction at each vertex for every real vector x.",
+      "scope_and_credit": "Page 9 defines quartic C1 by reflecting the last input. Keeping that placement at higher orders implements the extension asked for on page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual coordinates of x may vanish. At order four the power is three and each equation still includes the corresponding vertex.",
+      "clause": "real-h-eigenpair",
+      "conclusion": "The equations are the first-slot H-eigenpair equations for the literal reflected multilinear form on the admitted tree.",
+      "definitions": "The first slot is the standard basis vector at i. The final slot is the reflected x. The right side is lam times the coordinate x i to exponent m plus one.",
+      "dependencies": "The equation relies on reflectedRow for its first-slot contraction and uses the same k minus two parameter as the target proposition.",
+      "hypotheses": "The pair requires x to be nonzero as a vector. The order bound ensures m plus one is k minus one and that all arguments are defined.",
+      "nonvacuity": "The fixed star_negative declaration supplies a real pair with a nonzero vector on a 48-vertex tree, including at order four.",
+      "quantifiers": "The target takes arbitrary x in Fin n to the reals and a real lam. The row equation must hold at every vertex for this same pair.",
+      "scope_and_credit": "Page 10 specifies real eigenvalues with real eigenvectors. The frozen archive makes the first-slot convention explicit for the last-slot-reflected tensor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order four alone can disprove the joint universal claim. A negative eigenvalue at each higher even order also addresses the extension on its own.",
+      "clause": "strict-positivity",
+      "conclusion": "The consequent 0 < lam is the strict inequality in the question. A zero or negative eigenvalue violates the requirement.",
+      "definitions": "Here C1 uses a single reflection in the last slot. Its H-eigenvalues are the real scalars occurring in pairs with a nonzero real vector.",
+      "dependencies": "The equivalent frozen and upstream definitions support a direct citation of result for the negation. Proof verification belongs to the topic repository CI.",
+      "hypotheses": "The antecedent is the entire IsHEigenpair predicate, within the tree and order hypotheses in the outer binders.",
+      "nonvacuity": "The upstream 48-vertex star provides an actual eigenpair in the domain and demonstrates that the hypothesis of the implication can hold.",
+      "quantifiers": "Every admissible tree and even order is included, and every real pair satisfying the coordinate equations is subject to the implication.",
+      "scope_and_credit": "The two questions are due to Cooper and Du on page 10. Proposition 4.5 addresses the diagonal form of C1 + C3. TrureTuring supplies the later formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22997d95e9d140ab64796c6bc46d3525afa82d9f55daf8baa5753bba3260c66e",
+  "repository": "lean4human/L4H-20261210-021304-814B-CooperDuReflectedSteinerHEigenvaluePositivity",
+  "reviewer_operation": "site-review-jwSalyN3mR3VP5L6uj4sJ_jTlMo642ayrea-V5O4r8k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical obligations in the frozen statement and assumptions are anchored to the manuscript and target. Section 1, page 1, supplies the tuple distance and multilinear form. Section 4, pages 8 through 10, supplies the reflection, quartic last-slot form, the real-eigenpair wording and both positivity questions. The archive fixes the first-slot coordinate interpretation and the registered size and order bounds. The target represents quartic order and every higher even order, the strict conclusion, and all real pairs satisfying every row. The separate hyperdeterminant Conjecture 1 and the order-two matrix result are accounted for at their original locations.",
+  "source_digest": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "命题 4.5 证明四阶 $C_1+C_3$ 的对角型正定。本题询问在四阶及每个更高偶数阶，末槽反射后的 $C_1$ 的第一槽 H-特征值是否全都严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "The first target order is four. The next is six. Lemma 4.4 treats the matrix at order two. Three vertices is the first admitted size, and coordinates may repeat in tuples or vanish in a nonzero eigenvector.",
+        "correspondence": {
+          "conclusion": "For every admitted tree, order and real first-slot H-eigenpair of C1, the eigenvalue is required to be strictly greater than zero.",
+          "correspondence": "With m equal to k minus two, the Fin.cons and Fin.snoc input evaluates the first-slot row, and the power m plus one is k minus one. The frozen proposition has the same definitions and binders as the pinned upstream claim.",
+          "definitions": "Section 1 defines the tuple minimum and its multilinear form. Lemma 4.2 defines the reflection, and page 9 defines quartic C1 by its last-slot action.",
+          "hypotheses": "The registered reading uses all finite simple trees with at least three vertices and all even orders at least four. The eigenvector is real and nonzero, and the eigenvalue is real.",
+          "reviewer": "site-review-jwSalyN3mR3VP5L6uj4sJ_jTlMo642ayrea-V5O4r8k",
+          "scope": "The archive registers the quartic question and higher even-order extension in one universal proposition under the explicit vertex bound. The order-two matrix is treated in Lemma 4.4. Conjecture 1 on the unreflected hyperdeterminant is a separate problem.",
+          "source_statement": "Section 4, page 10, asks whether the H-eigenvalues of the quartic C1 are all positive and whether the assertion generalizes to all even orders."
+        },
+        "dependencies": "The target builds the tuple minimum from finite connected subgraphs, then a finite multilinear sum and a real reflection. The target imports Mathlib. The solution cites the already registered TrureTuring result.",
+        "domains": "Natural vertex counts and orders index simple trees on Fin n, ordered tuples of vertices, real-valued vectors on Fin n, and real scalar eigenvalues.",
+        "evidence": {
+          "audit_sha256": "7155f15e06833fc4cff3a34b64c6d736800b360e06774c98ce45b7acaec040d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22997d95e9d140ab64796c6bc46d3525afa82d9f55daf8baa5753bba3260c66e"
+        },
+        "nonvacuity": "A path on three vertices at order four satisfies the outer premises. The fixed 48-vertex star declaration gives an actual real H-eigenpair in the target domain.",
+        "preparer": "site-publication-87e65bfa12e75d6b73ee403d801758aeb3dc1678",
+        "reviewer": "site-review-jwSalyN3mR3VP5L6uj4sJ_jTlMo642ayrea-V5O4r8k",
+        "source_sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be",
+        "target_digest": "385b53d6619490d0a62620b56cff61edfafa891fb04e82dbd9f9ce7ff322407e"
+      },
       "source": {
         "authors": [
           "Joshua Cooper",
@@ -35,7 +59,7 @@
         "revision": "87e65bfa12e75d6b73ee403d801758aeb3dc1678",
         "sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "385b53d6619490d0a62620b56cff61edfafa891fb04e82dbd9f9ce7ff322407e"
     }
   }
