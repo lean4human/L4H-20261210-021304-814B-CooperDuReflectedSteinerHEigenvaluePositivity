@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite simple tree on $n\\ge 3$ vertices and let $k\\ge 4$ be even.",
+      "id": "tree-and-order",
+      "lean_fragment": "∀ (n k : ℕ), 3 ≤ n → 4 ≤ k → Even k →\n    ∀ (G : SimpleGraph (Fin n)) (hG : G.IsTree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered tuple $(i_1,\\ldots,i_k)$ of vertices, the corresponding entry of $M$ is the minimum number of edges of a connected subgraph of $T$ containing every tuple entry. Indices may repeat.",
+      "id": "steiner-entry",
+      "lean_fragment": "∃ H : G.Subgraph, H.Connected ∧ (∀ a, t a ∈ H.verts) ∧ CooperDuTarget.edgeCount H = e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=2J_n/n-I_n$, where $J_n$ is the all-ones matrix and $I_n$ is the identity. Thus $A$ is reflection through the line spanned by the all-ones vector.",
+      "id": "reflection",
+      "lean_fragment": "2 * (∑ j, x j) / n - x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Apply it in the last slot of the multilinear form of $M$ to obtain $C_1(z_1,\\ldots,z_k)=M(z_1,\\ldots,z_{k-1},Az_k)$.",
+      "id": "last-slot-form",
+      "lean_fragment": "CooperDuTarget.steinerForm hG\n    (Fin.cons (fun j => if j = i then 1 else 0) (Fin.snoc (fun _ : Fin m => x) (CooperDuTarget.reflect x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An H-eigenpair consists of $\\lambda\\in\\mathbb R$ and $x\\in\\mathbb R^n\\setminus\\{0\\}$ such that, for every vertex $i$ with standard basis vector $e_i$,\n\n$$\nC_1(e_i,x,\\ldots,x)=M(e_i,\\underbrace{x,\\ldots,x}_{k-2},Ax)=\\lambda x_i^{k-1}.\n$$",
+      "id": "real-h-eigenpair",
+      "lean_fragment": "x ≠ 0 ∧ ∀ i, CooperDuTarget.reflectedRow hG m x i = lam * x i ^ (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\lambda>0$ for every real H-eigenpair $(x,\\lambda)$ of $C_1$?",
+      "id": "strict-positivity",
+      "lean_fragment": "CooperDuTarget.IsHEigenpair hG.connected (k - 2) x lam → 0 < lam",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87e65bfa12e75d6b73ee403d801758aeb3dc1678",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states both questions on finite simple trees with at least three vertices, using first-slot equations and reflection in the last slot. The fixed TrureTuring result refutes the universal claim using the quartic case. Its companion gives a counterexample at each even order at least four.",
+      "credit": "Joshua Cooper and Zhibin Du posed the questions in Section 4, page 10, of arXiv:2505.10501v1. The later Lean refutation is credited to TrureTuring at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Cooper and Du established diagonal positivity for the quartic sum of two reflected forms and reported computational evidence for the singly reflected form. They asked about its real H-eigenvalues and the extension to even orders.",
+      "statement": "Let $T$ be a finite simple tree on $n\\ge 3$ vertices and let $k\\ge 4$ be even. Form $C_1$ from the order-$k$ Steiner distance hypermatrix $M$ of $T$ by applying the reflection through the all-ones line in its last slot. Must $\\lambda>0$ for every real H-eigenpair $(x,\\lambda)$ of $C_1$?",
+      "title": "Cooper–Du’s H-eigenvalue positivity question for reflected Steiner distance hypermatrices"
+    },
+    "zh": {
+      "contribution": "登记命题涵盖至少有三个顶点的有限简单树，统一表述四阶问题及更高偶数阶的推广。反射作用于末槽，H-特征对逐顶点满足第一槽方程。TrureTuring 的固定声明在四阶否证全称命题，其配套声明给出各个偶数阶的反例。",
+      "credit": "原问题由 Joshua Cooper 和 Zhibin Du 在 arXiv:2505.10501v1 第 4 节第 10 页提出。形式化否证归于 TrureTuring 的固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7。",
+      "motivation": "Cooper 和 Du 证明了两种反射形式之和的四阶对角正定性，并报告了单次反射形式的计算证据。他们询问实 H-特征值是否全为正，以及能否推广到偶数阶。",
+      "statement": "设 $T$ 是有 $n\\ge 3$ 个顶点的有限简单树，$k\\ge 4$ 是偶数。令 $M$ 为 $T$ 的 $k$ 阶 Steiner 距离超矩阵，在其最后一个槽位施加关于全一向量所张成直线的反射，得到 $C_1$。对 $C_1$ 的每个实 H-特征对 $(x,\\lambda)$，是否都有 $\\lambda>0$？",
+      "title": "Cooper–Du 的反射 Steiner 距离超矩阵 H-特征值正性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021304-814B-CooperDuReflectedSteinerHEigenvaluePositivity",
+  "review_scope": {
+    "boundary_cases": "The first target order is four. The next is six. Lemma 4.4 treats the matrix at order two. Three vertices is the first admitted size, and coordinates may repeat in tuples or vanish in a nonzero eigenvector.",
+    "correspondence": {
+      "conclusion": "For every admitted tree, order and real first-slot H-eigenpair of C1, the eigenvalue is required to be strictly greater than zero.",
+      "correspondence": "With m equal to k minus two, the Fin.cons and Fin.snoc input evaluates the first-slot row, and the power m plus one is k minus one. The frozen proposition has the same definitions and binders as the pinned upstream claim.",
+      "definitions": "Section 1 defines the tuple minimum and its multilinear form. Lemma 4.2 defines the reflection, and page 9 defines quartic C1 by its last-slot action.",
+      "hypotheses": "The registered reading uses all finite simple trees with at least three vertices and all even orders at least four. The eigenvector is real and nonzero, and the eigenvalue is real.",
+      "reviewer": "site-review-jwSalyN3mR3VP5L6uj4sJ_jTlMo642ayrea-V5O4r8k",
+      "scope": "The archive registers the quartic question and higher even-order extension in one universal proposition under the explicit vertex bound. The order-two matrix is treated in Lemma 4.4. Conjecture 1 on the unreflected hyperdeterminant is a separate problem.",
+      "source_statement": "Section 4, page 10, asks whether the H-eigenvalues of the quartic C1 are all positive and whether the assertion generalizes to all even orders."
+    },
+    "dependencies": "The target builds the tuple minimum from finite connected subgraphs, then a finite multilinear sum and a real reflection. The target imports Mathlib. The solution cites the already registered TrureTuring result.",
+    "domains": "Natural vertex counts and orders index simple trees on Fin n, ordered tuples of vertices, real-valued vectors on Fin n, and real scalar eigenvalues.",
+    "nonvacuity": "A path on three vertices at order four satisfies the outer premises. The fixed 48-vertex star declaration gives an actual real H-eigenpair in the target domain.",
+    "preparer": "site-publication-87e65bfa12e75d6b73ee403d801758aeb3dc1678",
+    "reviewer": "site-review-jwSalyN3mR3VP5L6uj4sJ_jTlMo642ayrea-V5O4r8k",
+    "source_sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be",
+    "target_digest": "385b53d6619490d0a62620b56cff61edfafa891fb04e82dbd9f9ce7ff322407e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Cooper",
+      "Zhibin Du"
+    ],
+    "locator": "arXiv:2505.10501v1, §4, printed and PDF p. 10, the two questions in the last paragraph before References, following Proposition 4.5.",
+    "path": "README.md",
+    "prior_credit": "Cooper and Du posed the quartic positivity question and its extension to even orders. At TrureTuring revision 60e05b8f00446405fcf3d4251896a4c004852ef7, D5.S3.Combinatorics.Graph.Steiner.CooperDuReflectedSteiner.star_negative gives a negative first-slot H-eigenvalue on the same 48-vertex star at every even order at least four. D5.S3.Combinatorics.Graph.Steiner.CooperDuReflectedSteiner.result uses the quartic instance to refute the universal statement.",
+    "revision": "87e65bfa12e75d6b73ee403d801758aeb3dc1678",
+    "sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be"
+  },
+  "source_digest": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be",
+  "sources": {
+    "README.md": {
+      "sha256": "5998899ce11fd9c375fedaa5bc1267458c73f6a1c21479e2f6193a3df02b59be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph\nimport Mathlib.Combinatorics.SimpleGraph.Star\nimport Mathlib.Tactic.FunProp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Push\nimport Mathlib.Tactic.Ring\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Order.IntermediateValue\n\nopen SimpleGraph\nopen scoped BigOperators\n\nprivate noncomputable def CooperDuTarget.edgeCount {n : ℕ} {G : SimpleGraph (Fin n)}\n    (H : G.Subgraph) : ℕ := by\n  classical\n  exact H.edgeSet.toFinset.card\n\nprivate def CooperDuTarget.SpanningCount {n k : ℕ} (G : SimpleGraph (Fin n)) (t : Fin k → Fin n)\n    (e : ℕ) : Prop :=\n  ∃ H : G.Subgraph, H.Connected ∧ (∀ a, t a ∈ H.verts) ∧ CooperDuTarget.edgeCount H = e\n\nprivate theorem CooperDuTarget.exists_spanning_count {n k : ℕ} {G : SimpleGraph (Fin n)}\n    (hG : G.Connected) (t : Fin k → Fin n) : ∃ e, CooperDuTarget.SpanningCount G t e :=\n  ⟨_, ⊤, ⟨Subgraph.topIso.connected_iff.mpr hG⟩, fun _ => Set.mem_univ _, rfl⟩\n\n/-- The minimum number of edges in a connected subgraph containing every tuple entry. -/\nnoncomputable def CooperDuTarget.steinerEntry {n k : ℕ} {G : SimpleGraph (Fin n)}\n    (hG : G.Connected) (t : Fin k → Fin n) : ℕ := by\n  classical\n  exact Nat.find (CooperDuTarget.exists_spanning_count hG t)\n\n/-- The multilinear form whose entries are the Steiner distances of the tuples. -/\nnoncomputable def CooperDuTarget.steinerForm {n k : ℕ} {G : SimpleGraph (Fin n)}\n    (hG : G.Connected) (z : Fin k → Fin n → ℝ) : ℝ :=\n  ∑ t : Fin k → Fin n, (CooperDuTarget.steinerEntry hG t : ℝ) * ∏ a, z a (t a)\n\n/-- Reflection through the span of the all-ones vector. -/\nnoncomputable def CooperDuTarget.reflect {n : ℕ} (x : Fin n → ℝ) (i : Fin n) : ℝ :=\n  2 * (∑ j, x j) / n - x i\n\n/-- The order-`m + 2` contraction at first-slot basis vector `e_i`. -/\nnoncomputable def CooperDuTarget.reflectedRow {n : ℕ} {G : SimpleGraph (Fin n)} (hG : G.Connected)\n    (m : ℕ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=\n  CooperDuTarget.steinerForm hG\n    (Fin.cons (fun j => if j = i then 1 else 0) (Fin.snoc (fun _ : Fin m => x) (CooperDuTarget.reflect x)))\n\n/-- A real H-eigenpair for the order-`m + 2` tensor with reflection in the last slot. -/\ndef CooperDuTarget.IsHEigenpair {n : ℕ} {G : SimpleGraph (Fin n)} (hG : G.Connected)\n    (m : ℕ) (x : Fin n → ℝ) (lam : ℝ) : Prop :=\n  x ≠ 0 ∧ ∀ i, CooperDuTarget.reflectedRow hG m x i = lam * x i ^ (m + 1)\n\n/-- The proposed H-eigenvalue positivity at every even order at least four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 3 ≤ n → 4 ≤ k → Even k →\n    ∀ (G : SimpleGraph (Fin n)) (hG : G.IsTree) (x : Fin n → ℝ) (lam : ℝ),\n      CooperDuTarget.IsHEigenpair hG.connected (k - 2) x lam → 0 < lam\n",
+    "state": "preparing",
+    "target_digest": "385b53d6619490d0a62620b56cff61edfafa891fb04e82dbd9f9ce7ff322407e"
+  },
+  "target_id": "proposition"
+}
